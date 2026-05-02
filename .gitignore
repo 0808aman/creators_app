@@ -1,0 +1,7 @@
+.env
+node_modules/
+/.turbo
+/.next
+apps/web/.next
+dist/
+/.venv

@@ -1,0 +1,44 @@
+{
+  "name": "creators_app",
+  "private": true,
+  "version": "0.0.0",
+  "prisma": {
+    "schema": "./packages/db/schema.prisma"
+  },
+  "scripts": {
+    "dev": "next dev apps/web",
+    "build": "next build apps/web",
+    "typecheck": "tsc --noEmit",
+    "prisma:generate": "prisma generate --schema=./packages/db/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --name init --schema=./packages/db/schema.prisma",
+    "prisma:seed": "ts-node --project tsconfig.prisma-seed.json --transpile-only packages/db/prisma/seed.ts",
+    "graphify:install": "bash scripts/install-graphify.sh",
+    "graphify:run": "bash -lc 'cd tools/graphify && source .venv/bin/activate && graphify .'"
+  },
+  "description": "",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.92.0",
+    "@clerk/nextjs": "^7.3.0",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "@tanstack/react-query": "^5.100.7",
+    "@trpc/client": "^11.17.0",
+    "@trpc/react-query": "^11.17.0",
+    "@trpc/server": "^11.17.0",
+    "next": "^16.2.4",
+    "pg": "^8.20.0",
+    "prisma": "^7.8.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "superjson": "^2.2.6",
+    "svix": "^1.92.2",
+    "ts-node": "^10.9.2",
+    "graphify": "git+https://github.com/safishamsi/graphify.git",
+    "typescript": "^6.0.3",
+    "zod": "^4.4.1"
+  }
+}

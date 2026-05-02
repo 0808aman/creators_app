@@ -1,0 +1,76 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]: Creator Platform
+      - navigation [ref=e5]:
+        - link "Scripts" [ref=e6] [cursor=pointer]:
+          - /url: /script-gen
+        - link "Captions" [ref=e7] [cursor=pointer]:
+          - /url: /caption-gen
+        - link "Hashtags" [ref=e8] [cursor=pointer]:
+          - /url: /hashtags
+        - link "History" [ref=e9] [cursor=pointer]:
+          - /url: /history
+        - link "Usage" [ref=e10] [cursor=pointer]:
+          - /url: /usage
+        - link "Settings" [ref=e11] [cursor=pointer]:
+          - /url: /settings
+    - main [ref=e12]:
+      - generic [ref=e14]:
+        - heading "AI Reel script generator" [level=1] [ref=e15]
+        - paragraph [ref=e16]: Generate India-first sports content with saved inputs, prompt versions, usage tracking, and regeneration-ready history.
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - generic [ref=e19]:
+            - generic [ref=e20]: Topic
+            - textbox "Topic" [ref=e21]:
+              - /placeholder: e.g. Why Ferrari strategy split fans again
+              - text: Ferrari strategy at Monaco
+          - generic [ref=e22]:
+            - generic [ref=e23]: Sport
+            - combobox "Sport" [ref=e24]:
+              - option "F1" [selected]
+              - option "Cricket"
+              - option "Football"
+              - option "Kabaddi"
+              - option "Basketball"
+              - option "Tennis"
+              - option "Other"
+          - generic [ref=e25]:
+            - generic [ref=e26]: Language
+            - combobox "Language" [ref=e27]:
+              - option "Hinglish" [selected]
+              - option "English"
+              - option "Hindi"
+          - generic [ref=e28]:
+            - generic [ref=e29]: Tone
+            - combobox "Tone" [ref=e30]:
+              - option "Hype" [selected]
+              - option "Analytical"
+              - option "Funny"
+              - option "Emotional"
+              - option "Educational"
+          - generic [ref=e31]:
+            - generic [ref=e32]: Duration seconds
+            - spinbutton "Duration seconds" [ref=e33]: "45"
+          - generic [ref=e34]:
+            - generic [ref=e35]: Audience
+            - textbox "Audience" [ref=e36]: Indian sports fans
+          - generic [ref=e37]:
+            - generic [ref=e38]: Context
+            - textbox "Context" [ref=e39]:
+              - /placeholder: Optional match result, race incident, player angle, creator POV...
+              - text: Indian F1 fans are debating whether the team threw away a podium.
+          - generic [ref=e40]:
+            - button "Generate" [ref=e41] [cursor=pointer]
+            - button "Clear" [ref=e42] [cursor=pointer]
+        - generic [ref=e43]:
+          - generic [ref=e44]: "Hook: Everyone is talking about Ferrari strategy at Monaco, but the real story is hiding in plain sight. 0-5s: Open with the biggest fan question and a fast visual cut. 5-18s: Explain the context in simple Hinglish, using one stat or moment as proof. 18-35s: Add the creator POV: why this matters for Indian sports fans right now. 35-45s: End with a debate prompt that invites comments. On-screen text: Real reason behind this moment CTA: Agree or disagree? Drop your take below."
+          - generic [ref=e55]:
+            - generic [ref=e56]: script-v1.0
+            - generic [ref=e57]: 1ms
+            - generic [ref=e58]: 102 input tokens
+            - generic [ref=e59]: 107 output tokens
+  - button "Open Next.js Dev Tools" [ref=e50] [cursor=pointer]:
+    - img [ref=e51]
+  - alert [ref=e54]

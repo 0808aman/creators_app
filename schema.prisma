@@ -1,0 +1,15 @@
+// Root copy of schema to satisfy Prisma CLI lookup.
+// Primary canonical schema lives at packages/db/schema.prisma
+
+/// --- Copied from packages/db/schema.prisma (snapshot) ---
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Minimal root models stub — full schema is in packages/db/schema.prisma

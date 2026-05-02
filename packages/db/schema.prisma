@@ -1,0 +1,245 @@
+// Creator Platform — Prisma Schema (cleaned for Prisma v7)
+// Use `prisma.config.ts` at project root for connection URLs (DATABASE_URL / DIRECT_URL).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum PlanTier {
+  FREE
+  PRO
+  BUSINESS
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  UNPAID
+}
+
+enum SubscriptionProvider {
+  RAZORPAY
+  STRIPE
+}
+
+enum GenerationType {
+  SCRIPT
+  CAPTION
+  HASHTAG
+}
+
+enum ContentLanguage {
+  HINGLISH
+  ENGLISH
+  HINDI
+}
+
+enum SportNiche {
+  F1
+  CRICKET
+  FOOTBALL
+  KABADDI
+  BASKETBALL
+  TENNIS
+  OTHER
+}
+
+enum ContentTone {
+  HYPE
+  ANALYTICAL
+  FUNNY
+  EMOTIONAL
+  EDUCATIONAL
+}
+
+enum ModelUsed {
+  CLAUDE_SONNET_45
+  CLAUDE_HAIKU_45
+}
+
+enum WorkspaceMemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+// ─── User ─────────────────────────────────────────────────────────────────────
+
+model User {
+  id        String      @id @default(cuid())
+  clerkId   String      @unique
+  email     String      @unique
+  name      String?
+  imageUrl  String?
+  planTier  PlanTier    @default(FREE)
+  onboarded Boolean     @default(false)
+  sport     SportNiche?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  subscription         Subscription?
+  generations          Generation[]
+  usageSummaries       UsageSummary[]
+  apiKeys              ApiKey[]
+  workspaceMemberships WorkspaceMember[]
+  ownedWorkspaces      Workspace[]       @relation("WorkspaceOwner")
+
+  @@index([clerkId])
+  @@index([email])
+  @@map("users")
+}
+
+model Subscription {
+  id                     String               @id @default(cuid())
+  userId                 String               @unique
+  provider               SubscriptionProvider
+  providerCustomerId     String
+  providerSubscriptionId String               @unique
+  planTier               PlanTier
+  status                 SubscriptionStatus
+  currentPeriodStart     DateTime
+  currentPeriodEnd       DateTime
+  cancelAtPeriodEnd      Boolean              @default(false)
+  trialEndsAt            DateTime?
+  metadata               Json?
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([providerSubscriptionId])
+  @@index([status])
+  @@map("subscriptions")
+}
+
+model PlanConfig {
+  id                    String   @id @default(cuid())
+  tier                  PlanTier @unique
+  monthlyScripts        Int?
+  monthlyCaptions       Int?
+  monthlyHashtags       Int?
+  monthlyTokenLimit     Int?
+  razorpayPlanIdMonthly String?
+  razorpayPlanIdYearly  String?
+  stripePriceIdMonthly  String?
+  stripePriceIdYearly   String?
+  priceInrMonthly       Int
+  priceInrYearly        Int
+  priceUsdMonthly       Int
+  priceUsdYearly        Int
+  features              Json
+  isActive              Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@map("plan_configs")
+}
+
+model Generation {
+  id              String          @id @default(cuid())
+  userId          String
+  type            GenerationType
+  language        ContentLanguage @default(HINGLISH)
+  sport           SportNiche?
+  tone            ContentTone?
+  inputPayload    Json
+  outputText      String          @db.Text
+  model           ModelUsed
+  promptVersion   String
+  inputTokens     Int
+  outputTokens    Int
+  costUsd         Decimal         @db.Decimal(10, 6)
+  latencyMs       Int
+  langfuseTraceId String?
+  isFavorited     Boolean         @default(false)
+  userRating      Int?
+  createdAt       DateTime        @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([userId, isFavorited])
+  @@index([promptVersion])
+  @@map("generations")
+}
+
+model UsageSummary {
+  id                String   @id @default(cuid())
+  userId            String
+  periodMonth       String
+  scriptCount       Int      @default(0)
+  captionCount      Int      @default(0)
+  hashtagCount      Int      @default(0)
+  totalInputTokens  Int      @default(0)
+  totalOutputTokens Int      @default(0)
+  totalCostUsd      Decimal  @default(0) @db.Decimal(10, 6)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, periodMonth])
+  @@index([userId, periodMonth])
+  @@map("usage_summaries")
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  userId     String
+  name       String
+  keyHash    String    @unique
+  keyPrefix  String
+  lastUsedAt DateTime?
+  expiresAt  DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([keyHash])
+  @@map("api_keys")
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  logoUrl   String?
+  ownerId   String
+  planTier  PlanTier @default(FREE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  owner   User              @relation("WorkspaceOwner", fields: [ownerId], references: [id])
+  members WorkspaceMember[]
+
+  @@index([slug])
+  @@index([ownerId])
+  @@map("workspaces")
+}
+
+model WorkspaceMember {
+  id          String              @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceMemberRole @default(MEMBER)
+  joinedAt    DateTime            @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([workspaceId])
+  @@index([userId])
+  @@map("workspace_members")
+}

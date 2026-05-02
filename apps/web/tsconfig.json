@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "../..",
+    "paths": {
+      "@/*": ["apps/web/*"],
+      "@creator-platform/db": ["packages/db/index.ts"],
+      "@creator-platform/validators": ["packages/validators/index.ts"],
+      "@creator-platform/api": ["packages/api/index.ts"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "../../packages/**/*.ts",
+    "../../next-env.d.ts"
+  ],
+  "exclude": ["../../node_modules"]
+}
